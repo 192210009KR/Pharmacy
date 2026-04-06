@@ -1,0 +1,16 @@
+<h2>My Orders</h2>
+
+<p *ngIf="orders.length === 0">No orders found.</p>
+
+<div *ngFor="let order of orders" class="order-box">
+  <h3>Order #{{ order.id }}</h3>
+  <p>Status: {{ order.status }}</p>
+  <p>Total Amount: {{ order.totalAmount }}</p>
+  <p>Created At: {{ order.createdAt }}</p>
+
+  <ul>
+    <li *ngFor="let item of order.orderItems">
+      {{ item.medicine?.name }} - Qty: {{ item.quantity }} - Price: {{ item.unitPrice }}
+    </li>
+  </ul>
+</div>
